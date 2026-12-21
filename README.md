@@ -1,6 +1,6 @@
-# EuroLeague Shot Quality
+# EuroLeague Şut Kalitesi
 
-EuroLeague ve EuroCup maçlarındaki her şutu sahada gösteren ve şutun girme ihtimalini tahmin eden bir Grafana plugin'i.
+EuroLeague ve EuroCup maçlarındaki her şutu sahada gösteren ve şutun girme ihtimalini tahmin eden bir Grafana eklentisi.
 
 Ali Ege Yözdemir, MIS 233.01 Advanced Web Development, Boğaziçi Üniversitesi. Bireysel proje.
 
@@ -20,13 +20,13 @@ Tarayıcıda http://localhost:3000/d/shot-quality adresini açın ve **Game** ku
 
 ## Parçalar
 
-| Parça                  | Ne yapar                                                                       |
-| ---------------------- | ------------------------------------------------------------------------------ |
-| EuroLeague data source | Maçları ve şutları EuroLeague'in açık API'sinden Grafana üzerinden çeker       |
-| Shot Map paneli        | Şutları sahada gösterir; ısı haritası, takım, oyuncu ve periyot filtresi       |
-| Shot Quality paneli    | Tarayıcıda küçük bir yapay sinir ağı eğitir ve seçilen maçın şutlarını puanlar |
+| Parça                              | Ne yapar                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------ |
+| EuroLeague veri kaynağı            | Maçları ve şutları EuroLeague'in açık API'sinden Grafana üzerinden çeker       |
+| Şut haritası paneli (Shot Map)     | Şutları sahada gösterir; ısı haritası, takım, oyuncu ve periyot filtresi var   |
+| Şut kalitesi paneli (Shot Quality) | Tarayıcıda küçük bir yapay sinir ağı eğitir ve seçilen maçın şutlarını puanlar |
 
-Dashboard dosyası: `provisioning/dashboards/shot-quality.json`.
+Gösterge paneli dosyası: `provisioning/dashboards/shot-quality.json`.
 
 ## Model
 
@@ -35,14 +35,14 @@ Dashboard dosyası: `provisioning/dashboards/shot-quality.json`.
 - Bir şuta tıklayınca girme ihtimali görünür. Boş bir noktaya tıklayınca oradan atılacak bir şutun ihtimali görünür.
 - Panel, maçların dörtte birini ayırıp modeli onlarla sınar ve sonucu basit bölge yüzdeleriyle karşılaştırır.
 
-582 maç ve 70.899 şutla yapılan testte sonuçlar (log loss, düşük olan daha iyi):
+582 maç ve 70.899 şutla yapılan testin sonuçları. Ölçü log kaybı (log loss); düşük olan daha iyi:
 
-| Yöntem             | Log loss |
-| ------------------ | -------- |
-| Genel yüzde        | 0.692    |
-| Bölge yüzdesi      | 0.646    |
-| Lojistik regresyon | 0.639    |
-| Yapay sinir ağı    | 0.637    |
+| Yöntem             | Log kaybı |
+| ------------------ | --------- |
+| Genel yüzde        | 0.692     |
+| Bölge yüzdesi      | 0.646     |
+| Lojistik regresyon | 0.639     |
+| Yapay sinir ağı    | 0.637     |
 
 Veride savunmacının uzaklığı yok. Bu yüzden aynı noktadan atılan boş ve baskılı şut aynı ihtimali alır.
 
@@ -54,17 +54,17 @@ Veride savunmacının uzaklığı yok. Bu yüzden aynı noktadan atılan boş ve
 
 ## Bonuslar
 
-| Bonus            | Nerede                                                                                  |
-| ---------------- | --------------------------------------------------------------------------------------- |
-| Datasource add   | `src/datasource`                                                                        |
-| Datasource ops   | Maç, takım, oyuncu ve format seçenekleri; dashboard değişkeni; önbellek; hata mesajları |
-| Panel ops        | `src/panels/shot-map`: ısı haritası, filtreler, hover, tıklama, klavye, seçenekler      |
-| Additional panel | `src/panels/shot-quality`                                                               |
-| AI               | `src/core/model.ts`, `src/panels/shot-quality/learn.ts`                                 |
-| Good code        | TypeScript, ESLint, Prettier                                                            |
-| Test             | 46 birim testi                                                                          |
-| Documentation    | Bu dosya                                                                                |
-| GitHub           | https://github.com/yozdemira/euroleague-shot-quality                                    |
+| Bonus                                   | Nerede                                                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Yeni veri kaynağı (Datasource add)      | `src/datasource`                                                                                |
+| Veri kaynağı işlemleri (Datasource ops) | Maç, takım, oyuncu ve biçim seçenekleri; gösterge paneli değişkeni; önbellek; hata mesajları    |
+| Panel işlemleri (Panel ops)             | `src/panels/shot-map`: ısı haritası, filtreler, üzerine gelince bilgi, tıklama, klavye, ayarlar |
+| Ek panel (Additional panel)             | `src/panels/shot-quality`                                                                       |
+| Yapay zekâ (AI)                         | `src/core/model.ts`, `src/panels/shot-quality/learn.ts`                                         |
+| İyi kod (Good code)                     | TypeScript, ESLint, Prettier                                                                    |
+| Test                                    | 46 birim testi                                                                                  |
+| Dokümantasyon (Documentation)           | Bu dosya                                                                                        |
+| GitHub                                  | https://github.com/yozdemira/euroleague-shot-quality                                            |
 
 ## Kontrol
 
