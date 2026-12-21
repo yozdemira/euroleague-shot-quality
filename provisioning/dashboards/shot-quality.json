@@ -1,0 +1,313 @@
+{
+  "uid": "shot-quality",
+  "title": "EuroLeague Shot Quality",
+  "schemaVersion": 41,
+  "panels": [
+    {
+      "id": 1,
+      "type": "yozdemir-shotmap-panel",
+      "title": "Shot map",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 15,
+        "h": 17
+      },
+      "datasource": {
+        "type": "yozdemir-euroleague-datasource",
+        "uid": "euroleague"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yozdemir-euroleague-datasource",
+            "uid": "euroleague"
+          },
+          "games": [
+            "$game"
+          ],
+          "team": "",
+          "latest": 5,
+          "player": "",
+          "format": "shots"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "trend",
+      "title": "Score",
+      "gridPos": {
+        "x": 15,
+        "y": 0,
+        "w": 9,
+        "h": 17
+      },
+      "datasource": {
+        "type": "yozdemir-euroleague-datasource",
+        "uid": "euroleague"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yozdemir-euroleague-datasource",
+            "uid": "euroleague"
+          },
+          "games": [
+            "$game"
+          ],
+          "team": "",
+          "latest": 5,
+          "player": "",
+          "format": "scoreByMinute"
+        }
+      ],
+      "options": {
+        "xField": "minute",
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "lineInterpolation": "stepAfter",
+            "lineWidth": 2
+          },
+          "min": 0
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "yozdemir-shotquality-panel",
+      "title": "Shot quality",
+      "gridPos": {
+        "x": 0,
+        "y": 17,
+        "w": 24,
+        "h": 15
+      },
+      "datasource": {
+        "type": "yozdemir-euroleague-datasource",
+        "uid": "euroleague"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yozdemir-euroleague-datasource",
+            "uid": "euroleague"
+          },
+          "games": [
+            "$game"
+          ],
+          "team": "",
+          "latest": 5,
+          "player": "",
+          "format": "shots"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "yozdemir-euroleague-datasource",
+            "uid": "euroleague"
+          },
+          "games": [],
+          "team": "",
+          "latest": 40,
+          "player": "",
+          "format": "shots"
+        }
+      ],
+      "options": {
+        "historyQuery": "B",
+        "floor": "maple"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "table",
+      "title": "Shot list",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 12
+      },
+      "datasource": {
+        "type": "yozdemir-euroleague-datasource",
+        "uid": "euroleague"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "yozdemir-euroleague-datasource",
+            "uid": "euroleague"
+          },
+          "games": [
+            "$game"
+          ],
+          "team": "",
+          "latest": 5,
+          "player": "",
+          "format": "shots"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "includeByName": {
+              "minute": true,
+              "team": true,
+              "player": true,
+              "value": true,
+              "made": true
+            },
+            "indexByName": {
+              "minute": 0,
+              "team": 1,
+              "player": 2,
+              "value": 3,
+              "made": 4
+            },
+            "renameByName": {
+              "minute": "Minute",
+              "team": "Team",
+              "player": "Player",
+              "value": "Shot",
+              "made": "Result"
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Result"
+            },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "true": {
+                        "text": "Made"
+                      },
+                      "false": {
+                        "text": "Missed"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Shot"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "2": {
+                        "text": "Two"
+                      },
+                      "3": {
+                        "text": "Three"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Minute"
+            },
+            "properties": [
+              {
+                "id": "custom.align",
+                "value": "left"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "timepicker": {
+    "hidden": true
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "game",
+        "label": "Game",
+        "type": "query",
+        "datasource": {
+          "type": "yozdemir-euroleague-datasource",
+          "uid": "euroleague"
+        },
+        "query": "",
+        "refresh": 1,
+        "sort": 0,
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "text": "Anadolu Efes Istanbul 85-78 Maccabi Rapyd Tel Aviv (30 Sept 2025, EuroLeague)",
+          "value": "E2025_1"
+        }
+      }
+    ]
+  },
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": false,
+        "hide": true,
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  }
+}

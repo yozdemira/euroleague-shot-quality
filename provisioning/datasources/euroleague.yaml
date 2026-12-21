@@ -1,0 +1,6 @@
+apiVersion: 1
+
+datasources:
+  - name: EuroLeague
+    uid: euroleague
+    type: yozdemir-euroleague-datasource

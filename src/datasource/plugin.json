@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "EuroLeague",
+  "id": "yozdemir-euroleague-datasource",
+  "metrics": true,
+  "info": {
+    "keywords": ["basketball", "euroleague"],
+    "description": "Verified shots and scores from EuroLeague games.",
+    "author": {
+      "name": "Ali Ege Yözdemir"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "routes": [
+    { "path": "schedule", "url": "https://api-live.euroleague.net" },
+    { "path": "shots", "url": "https://live.euroleague.net" }
+  ],
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

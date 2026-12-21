@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "app",
+  "name": "EuroLeague Shot Quality",
+  "id": "yozdemir-euroleagueshotquality-app",
+  "info": {
+    "keywords": ["basketball", "euroleague", "shots"],
+    "description": "Shows how good every EuroLeague shot was, not only whether it went in.",
+    "author": {
+      "name": "Ali Ege Yözdemir"
+    },
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "includes": [
+    {
+      "type": "panel",
+      "name": "Shot Map"
+    },
+    {
+      "type": "panel",
+      "name": "Shot Quality"
+    },
+    {
+      "type": "datasource",
+      "name": "EuroLeague"
+    }
+  ],
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}
