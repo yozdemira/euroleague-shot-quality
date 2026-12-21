@@ -71,6 +71,7 @@ The game list starts in 2022-23 to keep it short. Seasons 2009 to 2014 could not
 | Good code        | TypeScript, ESLint and Prettier; the model and the data checks are separate from the panels                                                          |
 | Test             | 46 unit tests                                                                                                                                        |
 | Documentation    | This file                                                                                                                                            |
+| GitHub           | https://github.com/yozdemira/euroleague-shot-quality                                                                                                 |
 
 ## Check it
 
